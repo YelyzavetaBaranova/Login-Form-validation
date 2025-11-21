@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель логіну — новий дизайн</title>
+    <link relstylesheet="style.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+    <div class="layout">
+        <aside class="info">
+            <div class="logo-circle">✔</div>
+            <h1>Secure<span>Form</span></h1>
+            <p class="info-text">
+                Використовуйте надійні паролі, уникайте простих слів
+                та повторного використання одного й того ж пароля.
+            </p>
+            <ul class="tips">
+                <li>Не передавайте свій пароль нікому.</li>
+                <li>Увімкніть двофакторну аутентифікацію, де це можливо.</li>
+                <li>Регулярно змінюйте пароль.</li>
+            </ul>
+
+            <div class="validation-summary">
+                <h2>Статус форми</h2>
+                <div class="badges">
+                    <div class="badge" data-badge="firstName">Ім'я</div>
+                    <div class="badge" data-badge="lastName">Прізвище</div>
+                    <div class="badge" data-badge="email">Email</div>
+                    <div class="badge" data-badge="password">Пароль</div>
+                </div>
+                <p class="summary-text">
+                    Заповніть усі поля коректно, щоб кнопка «Надіслати» стала активною.
+                </p>
+            </div>
+        </aside>
+
+        <main class="form-card">
+            <h2>Вхід до системи</h2>
+            <p class="subtitle">Уважно заповніть форму. Валідація виконується в режимі реального часу.</p>
+
+            <form id="loginForm" novalidate>
+                <div class="field">
+                    <label for="firstName">Ім'я</label>
+                    <input type="text" id="firstName" placeholder="Наприклад, Надя (Nadya)">
+                    <small class="error"></small>
+                </div>
+
+                <div class="field">
+                    <label for="lastName">Прізвище</label>
+                    <input type="text" id="lastName" placeholder="Наприклад, Дорофеєва (Dorofeyeva)">
+                    <small class="error"></small>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="name@example.com">
+                    <small class="error"></small>
+                </div>
+
+                <div class="field">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password" placeholder="Надійний пароль">
+                    <small class="error"></small>
+
+                    <div class="field-row">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="showPassword">
+                            <span>Показати пароль</span>
+                        </label>
+                        <span class="password-strength" id="passwordStrength">Надійність: —</span>
+                    </div>
+
+                    <div class="password-rules">
+                        <h3>Пароль має містити:</h3>
+                        <ul>
+                            <li data-rule="length" class="invalid">мінімум 8 символів</li>
+                            <li data-rule="upper" class="invalid">щонайменше одну Велику літеру</li>
+                            <li data-rule="lower" class="invalid">щонайменше одну малу літеру</li>
+                            <li data-rule="digit" class="invalid">щонайменше одну цифру</li>
+                            <li data-rule="special" class="invalid">щонайменше один спецсимвол (!@#$%^&amp;*)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn" disabled>Надіслати</button>
+            </form>
+        </main>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
